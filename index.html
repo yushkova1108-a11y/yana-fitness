@@ -1,0 +1,671 @@
+<!DOCTYPE html>
+
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Яна & Fitness</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+–obsidian: #1a1a2e;
+–gold: #c9a84c;
+–gold-light: #e8c97a;
+–crimson: #8b1a1a;
+–cream: #f5f0e8;
+–dark: #0d0d1a;
+–green: #2d5a27;
+}
+
+body {
+font-family: ‘Jost’, sans-serif;
+background: var(–dark);
+color: var(–cream);
+min-height: 100vh;
+max-width: 480px;
+margin: 0 auto;
+}
+
+/* HEADER */
+.header {
+background: linear-gradient(135deg, var(–obsidian) 0%, #16213e 60%, var(–dark) 100%);
+padding: 36px 24px 24px;
+border-bottom: 1px solid rgba(201,168,76,0.2);
+position: relative;
+overflow: hidden;
+}
+.header::before {
+content: ‘’;
+position: absolute;
+top: -50px; right: -50px;
+width: 220px; height: 220px;
+border-radius: 50%;
+background: rgba(201,168,76,0.05);
+border: 1px solid rgba(201,168,76,0.1);
+}
+.header::after {
+content: ‘’;
+position: absolute;
+bottom: -30px; left: -30px;
+width: 140px; height: 140px;
+border-radius: 50%;
+background: rgba(139,26,26,0.08);
+}
+.header-eyebrow {
+font-size: 10px;
+letter-spacing: 4px;
+color: var(–gold);
+text-transform: uppercase;
+margin-bottom: 6px;
+position: relative;
+}
+.header-title {
+font-family: ‘Cormorant Garamond’, serif;
+font-size: 34px;
+font-weight: 300;
+color: var(–cream);
+margin-bottom: 4px;
+position: relative;
+}
+.header-title span { color: var(–gold); }
+.header-sub {
+font-size: 12px;
+color: rgba(245,240,232,0.5);
+letter-spacing: 1px;
+margin-bottom: 20px;
+position: relative;
+}
+
+/* WEEK DOTS ROW */
+.week-dots {
+display: flex;
+gap: 8px;
+margin-bottom: 16px;
+position: relative;
+}
+.dot {
+width: 38px; height: 38px;
+border-radius: 50%;
+display: flex; align-items: center; justify-content: center;
+font-size: 10px; font-weight: 500; letter-spacing: 0.3px;
+border: 1px solid;
+cursor: default;
+flex-shrink: 0;
+}
+.dot-tennis { background: rgba(139,26,26,0.3); border-color: var(–crimson); color: var(–crimson); }
+.dot-gym    { background: rgba(201,168,76,0.15); border-color: var(–gold); color: var(–gold); }
+.dot-rest   { background: transparent; border-color: rgba(245,240,232,0.15); color: rgba(245,240,232,0.3); }
+.dot-legend { display: flex; align-items: center; gap: 12px; font-size: 11px; }
+.dot-legend span { display: flex; align-items: center; gap: 4px; }
+
+/* WARNING */
+.warn-btn {
+background: rgba(139,26,26,0.2);
+border: 1px solid rgba(139,26,26,0.5);
+color: #e05555;
+padding: 7px 16px;
+border-radius: 20px;
+font-size: 12px;
+cursor: pointer;
+font-family: ‘Jost’, sans-serif;
+letter-spacing: 0.5px;
+position: relative;
+}
+.warn-box {
+display: none;
+margin-top: 12px;
+background: rgba(139,26,26,0.12);
+border: 1px solid rgba(139,26,26,0.25);
+border-radius: 12px;
+padding: 14px 16px;
+position: relative;
+}
+.warn-box.open { display: block; }
+.warn-item { font-size: 12px; color: var(–cream); margin-bottom: 6px; line-height: 1.5; }
+
+/* SECTION */
+.section { padding: 20px 24px 0; }
+.section-label {
+font-size: 10px;
+letter-spacing: 3px;
+color: rgba(245,240,232,0.4);
+text-transform: uppercase;
+margin-bottom: 12px;
+}
+
+/* WEEK TABS */
+.week-tabs { display: flex; gap: 10px; }
+.week-tab {
+flex: 1;
+padding: 13px 6px;
+background: rgba(245,240,232,0.04);
+border: 1px solid rgba(245,240,232,0.1);
+border-radius: 12px;
+cursor: pointer;
+font-family: ‘Jost’, sans-serif;
+color: rgba(245,240,232,0.5);
+font-size: 10px;
+text-align: center;
+transition: all 0.2s;
+}
+.week-tab .num { font-size: 18px; display: block; margin-bottom: 3px; }
+.week-tab .lbl { letter-spacing: 0.5px; text-transform: uppercase; }
+.week-tab.active {
+background: rgba(201,168,76,0.18);
+border-color: var(–gold);
+color: var(–gold);
+}
+
+/* WEEK SUBTITLE */
+.week-subtitle {
+font-family: ‘Cormorant Garamond’, serif;
+font-size: 22px;
+font-weight: 300;
+color: var(–gold);
+font-style: italic;
+padding: 14px 24px 0;
+}
+.week-subtitle span { color: rgba(245,240,232,0.6); font-size: 17px; }
+
+/* DAY TABS */
+.day-tabs { display: flex; gap: 10px; }
+.day-tab {
+flex: 1;
+padding: 14px 6px;
+background: rgba(245,240,232,0.04);
+border: 1px solid rgba(245,240,232,0.08);
+border-radius: 14px;
+cursor: pointer;
+font-family: ‘Jost’, sans-serif;
+color: rgba(245,240,232,0.4);
+font-size: 10px;
+text-align: center;
+transition: all 0.2s;
+}
+.day-tab .abbr { font-size: 16px; display: block; margin-bottom: 5px; }
+.day-tab .focus { text-transform: uppercase; letter-spacing: 0.3px; line-height: 1.3; }
+
+/* PROGRESS */
+.progress-wrap { padding: 16px 24px 0; }
+.progress-row { display: flex; justify-content: space-between; margin-bottom: 6px; }
+.progress-label { font-size: 11px; color: rgba(245,240,232,0.5); }
+.progress-count { font-size: 11px; color: var(–gold); }
+.progress-bar { height: 3px; background: rgba(245,240,232,0.08); border-radius: 2px; }
+.progress-fill {
+height: 100%;
+border-radius: 2px;
+background: linear-gradient(90deg, var(–gold), var(–gold-light));
+width: 0%;
+transition: width 0.4s ease;
+}
+.congrats {
+display: none;
+text-align: center;
+margin-top: 8px;
+font-size: 13px;
+color: var(–gold);
+}
+
+/* EXERCISES */
+.exercises { padding: 20px 24px 0; }
+.day-header {
+display: flex;
+align-items: center;
+gap: 12px;
+margin-bottom: 16px;
+padding-bottom: 14px;
+border-bottom: 1px solid rgba(201,168,76,0.2);
+}
+.day-stripe { width: 4px; height: 28px; border-radius: 2px; flex-shrink: 0; }
+.day-name {
+font-family: ‘Cormorant Garamond’, serif;
+font-size: 22px;
+color: var(–cream);
+line-height: 1;
+}
+.day-focus { font-size: 10px; letter-spacing: 1px; text-transform: uppercase; margin-top: 2px; }
+
+.ex-card {
+background: rgba(245,240,232,0.03);
+border: 1px solid rgba(245,240,232,0.08);
+border-radius: 16px;
+padding: 16px 18px;
+margin-bottom: 12px;
+transition: all 0.3s;
+}
+.ex-card.done {
+opacity: 0.75;
+}
+.ex-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
+.ex-info { flex: 1; }
+.ex-emoji-name { display: flex; align-items: center; gap: 10px; margin-bottom: 6px; }
+.ex-emoji { font-size: 22px; }
+.ex-name {
+font-family: ‘Cormorant Garamond’, serif;
+font-size: 16px;
+color: var(–cream);
+line-height: 1.2;
+}
+.ex-card.done .ex-name { text-decoration: line-through; color: rgba(245,240,232,0.5); }
+.ex-sets { font-size: 12px; font-weight: 600; margin-top: 2px; }
+.ex-tip {
+font-size: 12px;
+color: rgba(245,240,232,0.5);
+line-height: 1.5;
+background: rgba(245,240,232,0.04);
+border-radius: 8px;
+padding: 7px 10px;
+margin: 8px 0 10px;
+}
+.ex-video {
+display: inline-flex;
+align-items: center;
+gap: 6px;
+font-size: 11px;
+color: #ff5555;
+text-decoration: none;
+background: rgba(255,68,68,0.1);
+padding: 4px 12px;
+border-radius: 20px;
+border: 1px solid rgba(255,68,68,0.25);
+}
+.ex-check {
+width: 36px; height: 36px;
+border-radius: 50%;
+background: transparent;
+border: 2px solid rgba(245,240,232,0.25);
+color: rgba(245,240,232,0.3);
+font-size: 16px;
+cursor: pointer;
+display: flex; align-items: center; justify-content: center;
+flex-shrink: 0;
+transition: all 0.2s;
+font-family: ‘Jost’, sans-serif;
+}
+
+/* WARMUP */
+.warmup {
+margin: 20px 24px 0;
+padding: 16px;
+background: rgba(201,168,76,0.06);
+border: 1px solid rgba(201,168,76,0.18);
+border-radius: 14px;
+}
+.warmup-title { font-size: 12px; color: var(–gold); font-weight: 500; margin-bottom: 6px; }
+.warmup-text { font-size: 11px; color: rgba(245,240,232,0.55); line-height: 1.7; }
+
+/* BOTTOM SPACE */
+.bottom-space { height: 40px; }
+
+@keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+.ex-card { animation: fadeIn 0.3s ease both; }
+</style>
+
+</head>
+<body>
+
+<!-- HEADER -->
+
+<div class="header">
+  <div class="header-eyebrow">Персональная программа</div>
+  <h1 class="header-title">Яна <span>& Fitness</span></h1>
+  <p class="header-sub">41 год · 58,8 кг · Зал · Теннис пн+вт</p>
+
+  <div class="week-dots">
+    <div class="dot dot-tennis">ПН</div>
+    <div class="dot dot-tennis">ВТ</div>
+    <div class="dot dot-gym">СР</div>
+    <div class="dot dot-rest">ЧТ</div>
+    <div class="dot dot-gym">ПТ</div>
+    <div class="dot dot-rest">СБ</div>
+    <div class="dot dot-gym">ВС</div>
+  </div>
+  <div style="display:flex;gap:16px;margin-bottom:16px;">
+    <span style="font-size:11px;color:var(--crimson);">🎾 теннис</span>
+    <span style="font-size:11px;color:var(--gold);">💪 зал</span>
+  </div>
+
+<button class="warn-btn" onclick="toggleWarnings()">⚠️ Ограничения по здоровью</button>
+
+  <div class="warn-box" id="warnBox">
+    <div class="warn-item">❌ Нет осевых нагрузок на позвоночник стоя</div>
+    <div class="warn-item">❌ Нет скручиваний (классический кранч)</div>
+    <div class="warn-item">❌ Нет прыжков и ударных нагрузок</div>
+    <div class="warn-item">❌ Нет запрокидывания шеи</div>
+    <div class="warn-item">❌ Нет тяги к подбородку</div>
+    <div class="warn-item">✅ При боли — пропусти упражнение</div>
+    <div class="warn-item">✅ Всегда разминка 5–7 мин перед тренировкой</div>
+  </div>
+</div>
+
+<!-- WEEK SELECTOR -->
+
+<div class="section">
+  <div class="section-label">Неделя</div>
+  <div class="week-tabs">
+    <div class="week-tab active" onclick="selectWeek(0)"><span class="num">1</span><span class="lbl">Адаптация</span></div>
+    <div class="week-tab" onclick="selectWeek(1)"><span class="num">2</span><span class="lbl">Активация</span></div>
+    <div class="week-tab" onclick="selectWeek(2)"><span class="num">3</span><span class="lbl">Прогресс</span></div>
+    <div class="week-tab" onclick="selectWeek(3)"><span class="num">4</span><span class="lbl">Пик</span></div>
+  </div>
+</div>
+
+<div class="week-subtitle" id="weekSubtitle">Адаптация — <span>Знакомство с телом</span></div>
+
+<!-- DAY SELECTOR -->
+
+<div class="section">
+  <div class="section-label">День тренировки</div>
+  <div class="day-tabs" id="dayTabs"></div>
+</div>
+
+<!-- PROGRESS -->
+
+<div class="progress-wrap">
+  <div class="progress-row">
+    <span class="progress-label">Прогресс тренировки</span>
+    <span class="progress-count" id="progressCount">0/5</span>
+  </div>
+  <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+  <div class="congrats" id="congrats">🏆 Тренировка завершена! Молодец, Яна!</div>
+</div>
+
+<!-- EXERCISES -->
+
+<div class="exercises">
+  <div class="day-header" id="dayHeader"></div>
+  <div id="exerciseList"></div>
+</div>
+
+<!-- WARMUP -->
+
+<div class="warmup">
+  <div class="warmup-title">🔥 Разминка (5–7 мин) — обязательно перед каждой тренировкой</div>
+  <div class="warmup-text">Вращение суставов · Гребной тренажёр или велосипед лёгко · Динамическая растяжка</div>
+  <div class="warmup-title" style="margin-top:12px;">🧊 Заминка (5–7 мин) после</div>
+  <div class="warmup-text">Растяжка бёдер, ягодиц, спины · Диафрагмальное дыхание · Шавасана 2 мин</div>
+</div>
+
+<div class="bottom-space"></div>
+
+<script>
+const data = [
+  {
+    week: 1, title: "Адаптация", sub: "Знакомство с телом",
+    days: [
+      {
+        day: "Среда", abbr: "СР", focus: "Ягодицы + Ноги", color: "#c9a84c",
+        exercises: [
+          { name: "Ягодичный мост", sets: "3×15", tip: "Поясница прижата к полу, не прогибайся. Фиксируй пик 1 сек.", emoji: "🍑", video: "https://www.youtube.com/results?search_query=ягодичный+мост+техника" },
+          { name: "Жим ногами (широкая постановка)", sets: "3×12", tip: "Колени не сводить внутрь. Спина плотно к спинке тренажёра.", emoji: "🦵", video: "https://www.youtube.com/results?search_query=жим+ногами+широкая+постановка+техника" },
+          { name: "Разгибание ног в тренажёре", sets: "3×15", tip: "Медленно опускай — 3 секунды вниз. Полная амплитуда.", emoji: "⚡", video: "https://www.youtube.com/results?search_query=разгибание+ног+в+тренажёре+техника" },
+          { name: "Сгибание ног лёжа", sets: "3×12", tip: "Без рывков. Пятки тянутся к ягодицам контролируемо.", emoji: "🔄", video: "https://www.youtube.com/results?search_query=сгибание+ног+лёжа+тренажёр+техника" },
+          { name: "Планка на локтях", sets: "3×30 сек", tip: "Не задерживай дыхание. Взгляд в пол. Тело — прямая линия.", emoji: "🧘", video: "https://www.youtube.com/results?search_query=планка+на+локтях+техника+правильная" },
+        ]
+      },
+      {
+        day: "Пятница", abbr: "ПТ", focus: "Верх тела + Кор", color: "#8b1a1a",
+        exercises: [
+          { name: "Тяга горизонтального блока", sets: "3×12", tip: "Лопатки сводить в конце. Шея расслаблена, не тяни подбородком.", emoji: "🎯", video: "https://www.youtube.com/results?search_query=тяга+горизонтального+блока+техника" },
+          { name: "Жим гантелей сидя (плечи)", sets: "3×12", tip: "Не запрокидывай голову. Спина прямая, поясница не прогибается.", emoji: "💪", video: "https://www.youtube.com/results?search_query=жим+гантелей+сидя+плечи+техника" },
+          { name: "Разведение гантелей в стороны", sets: "3×15", tip: "Лёгкий вес — работают средние дельты. Не поднимай плечи к ушам.", emoji: "🦅", video: "https://www.youtube.com/results?search_query=разведение+гантелей+в+стороны+техника" },
+          { name: "Сгибание рук с гантелями (бицепс)", sets: "3×12", tip: "Локти прижаты к корпусу. Не раскачивайся.", emoji: "🏋️", video: "https://www.youtube.com/results?search_query=сгибание+рук+гантели+бицепс+техника" },
+          { name: "Bird-dog", sets: "3×10 (каждая сторона)", tip: "Поясница не прогибается. Вытяни руку и ногу медленно. 2 сек пауза.", emoji: "🐦", video: "https://www.youtube.com/results?search_query=bird+dog+упражнение+техника+для+спины" },
+        ]
+      },
+      {
+        day: "Воскресенье", abbr: "ВС", focus: "Ягодицы + Спина", color: "#2d5a27",
+        exercises: [
+          { name: "Румынская тяга с гантелями", sets: "3×12", tip: "Гантели скользят по бёдрам. Спина нейтральная. Тянешься до середины голени.", emoji: "🌿", video: "https://www.youtube.com/results?search_query=румынская+тяга+с+гантелями+техника" },
+          { name: "Ягодичный мост с гантелью", sets: "3×15", tip: "Гантель на бёдрах. Фиксируй пиковое сокращение ягодиц 2 сек.", emoji: "🍑", video: "https://www.youtube.com/results?search_query=ягодичный+мост+с+гантелью+техника" },
+          { name: "Тяга гантели в наклоне", sets: "3×12", tip: "Упор рукой и коленом в скамью. Шея в нейтрали — не смотри вверх.", emoji: "🎣", video: "https://www.youtube.com/results?search_query=тяга+гантели+в+наклоне+одной+рукой" },
+          { name: "Dead bug", sets: "3×10", tip: "Поясница ВСЕГДА прижата к полу. Рука и нога — противоположные.", emoji: "🐛", video: "https://www.youtube.com/results?search_query=dead+bug+упражнение+кор+техника" },
+          { name: "Вакуум живота", sets: "3×30 сек", tip: "На выдохе — максимально втяни живот под рёбра. Держи, дыши неглубоко.", emoji: "🌀", video: "https://www.youtube.com/results?search_query=вакуум+живота+техника+правильная" },
+        ]
+      }
+    ]
+  },
+  {
+    week: 2, title: "Активация", sub: "Больше объёма",
+    days: [
+      {
+        day: "Среда", abbr: "СР", focus: "Ягодицы + Ноги", color: "#c9a84c",
+        exercises: [
+          { name: "Ягодичный мост с паузой 2 сек", sets: "4×15", tip: "Пауза в верхней точке — главный стимул роста ягодиц.", emoji: "🍑", video: "https://www.youtube.com/results?search_query=ягодичный+мост+с+паузой+техника" },
+          { name: "Жим ногами (узкая постановка)", sets: "4×12", tip: "Акцент на квадрицепс. Стопы узко по центру платформы.", emoji: "🦵", video: "https://www.youtube.com/results?search_query=жим+ногами+узкая+постановка" },
+          { name: "Отведение ноги в кроссовере", sets: "3×15", tip: "Корпус стабилен. Работает только ягодичная — не помогай корпусом.", emoji: "↗️", video: "https://www.youtube.com/results?search_query=отведение+ноги+в+кроссовере+ягодицы" },
+          { name: "Сгибание ног лёжа", sets: "4×12", tip: "+1 подход к неделе 1. Тот же вес, больше объёма.", emoji: "🔄", video: "https://www.youtube.com/results?search_query=сгибание+ног+лёжа+тренажёр" },
+          { name: "Боковая планка", sets: "3×20 сек", tip: "Бёдра не провисают. Одна рука вверх для баланса. Дыши!", emoji: "🧘", video: "https://www.youtube.com/results?search_query=боковая+планка+техника+правильная" },
+        ]
+      },
+      {
+        day: "Пятница", abbr: "ПТ", focus: "Верх + Руки", color: "#8b1a1a",
+        exercises: [
+          { name: "Тяга верхнего блока широким хватом", sets: "4×12", tip: "Грудь навстречу блоку. Локти тянутся вниз-назад. Не раскачивайся.", emoji: "🎯", video: "https://www.youtube.com/results?search_query=тяга+верхнего+блока+широким+хватом+техника" },
+          { name: "Жим гантелей лёжа на скамье", sets: "3×12", tip: "Лопатки сведены и прижаты к скамье. Поясница не отрывается.", emoji: "💪", video: "https://www.youtube.com/results?search_query=жим+гантелей+лёжа+техника" },
+          { name: "Молотки (бицепс)", sets: "3×12", tip: "Нейтральный хват (ладони друг к другу). Без раскачки корпуса.", emoji: "🔨", video: "https://www.youtube.com/results?search_query=молотки+бицепс+гантели+техника" },
+          { name: "Разгибание на трицепс в блоке", sets: "3×15", tip: "Локти прижаты к корпусу и не двигаются. Только предплечья.", emoji: "📐", video: "https://www.youtube.com/results?search_query=разгибание+трицепс+блок+техника" },
+          { name: "Dead bug с лёгкой гантелью", sets: "3×10", tip: "Гантель 1–2 кг в вытянутой руке. Поясница не отрывается!", emoji: "🐛", video: "https://www.youtube.com/results?search_query=dead+bug+с+гантелью+кор" },
+        ]
+      },
+      {
+        day: "Воскресенье", abbr: "ВС", focus: "Полное тело", color: "#2d5a27",
+        exercises: [
+          { name: "Румынская тяга 4×12", sets: "4×12", tip: "+1 подход от недели 1. Можно чуть добавить вес.", emoji: "🌿", video: "https://www.youtube.com/results?search_query=румынская+тяга+гантели+техника" },
+          { name: "Ягодичный мост на одной ноге", sets: "3×10 (каждая)", tip: "Одна нога в воздухе согнута в колене. Баланс + сила.", emoji: "🍑", video: "https://www.youtube.com/results?search_query=ягодичный+мост+на+одной+ноге" },
+          { name: "Тяга гантели одной рукой", sets: "4×12", tip: "Не скручивай корпус. Шея нейтральна — смотришь вниз.", emoji: "🎣", video: "https://www.youtube.com/results?search_query=тяга+гантели+одной+рукой+техника" },
+          { name: "Планка с касанием плеч", sets: "3×30 сек", tip: "Бёдра неподвижны — это главное! Ноги шире для устойчивости.", emoji: "🧘", video: "https://www.youtube.com/results?search_query=планка+с+касанием+плеч+техника" },
+          { name: "Вакуум стоя", sets: "3×30 сек", tip: "Можно делать где угодно. На выдохе — втяни живот максимально.", emoji: "🌀", video: "https://www.youtube.com/results?search_query=вакуум+стоя+техника" },
+        ]
+      }
+    ]
+  },
+  {
+    week: 3, title: "Прогрессия", sub: "Рост нагрузки",
+    days: [
+      {
+        day: "Среда", abbr: "СР", focus: "Ягодицы усиленно", color: "#c9a84c",
+        exercises: [
+          { name: "Ягодичный мост суперсет", sets: "4×15+15", tip: "Сначала обычный мост, сразу — разведение коленей с лентой. Без отдыха!", emoji: "🍑", video: "https://www.youtube.com/results?search_query=суперсет+ягодицы+мост+разведение" },
+          { name: "Жим ногами 45°", sets: "4×15", tip: "Чуть больший вес чем на неделе 2. Полная амплитуда обязательна.", emoji: "🦵", video: "https://www.youtube.com/results?search_query=жим+ногами+45+градусов+техника" },
+          { name: "Отведение ноги стоя в кроссовере", sets: "4×15", tip: "Медленно и подконтрольно. Не помогай поясницей!", emoji: "↗️", video: "https://www.youtube.com/results?search_query=отведение+ноги+стоя+кроссовер+техника" },
+          { name: "Сгибание ног + растяжка", sets: "3×12", tip: "После каждого сета — 20 сек растяжка бицепса бедра лёжа.", emoji: "🔄", video: "https://www.youtube.com/results?search_query=растяжка+бицепса+бедра+лёжа" },
+          { name: "Планка 45 секунд", sets: "4×45 сек", tip: "+15 сек от недели 1. Ты уже сильнее!", emoji: "🧘", video: "https://www.youtube.com/results?search_query=планка+45+секунд+техника" },
+        ]
+      },
+      {
+        day: "Пятница", abbr: "ПТ", focus: "Верх + Кор", color: "#8b1a1a",
+        exercises: [
+          { name: "Тяга блока нейтральным хватом", sets: "4×12", tip: "Смена хвата = новый стимул для мышц спины. Лопатки в конце.", emoji: "🎯", video: "https://www.youtube.com/results?search_query=тяга+блока+нейтральным+хватом+техника" },
+          { name: "Arnold press сидя", sets: "3×12", tip: "Начни с ладонями к себе, разворачивай в процессе. Шея нейтральна.", emoji: "🌀", video: "https://www.youtube.com/results?search_query=arnold+press+техника+сидя" },
+          { name: "Молотки попеременно", sets: "4×10", tip: "Чередуй руки. Медленный темп, контроль.", emoji: "🔨", video: "https://www.youtube.com/results?search_query=молотки+бицепс+попеременно+техника" },
+          { name: "Отжимания от скамьи (трицепс)", sets: "3×12", tip: "Спина близко к скамье. Колени согнуты. Локти назад, не в стороны.", emoji: "📐", video: "https://www.youtube.com/results?search_query=отжимания+от+скамьи+трицепс+техника" },
+          { name: "Bird-dog медленный 5 сек", sets: "4×10", tip: "Замри в верхней точке на 5 секунд. Это тяжело — но работает!", emoji: "🐦", video: "https://www.youtube.com/results?search_query=bird+dog+медленный+с+паузой" },
+        ]
+      },
+      {
+        day: "Воскресенье", abbr: "ВС", focus: "Полное тело", color: "#2d5a27",
+        exercises: [
+          { name: "Румынская тяга 4×15", sets: "4×15", tip: "+3 повтора от недели 2. Чувствуешь растяжение в задней поверхности?", emoji: "🌿", video: "https://www.youtube.com/results?search_query=румынская+тяга+техника+растяжение" },
+          { name: "Ягодичный мост с лентой", sets: "4×20", tip: "Лента выше колен — ягодичные горят! Разводи колени в верхней точке.", emoji: "🍑", video: "https://www.youtube.com/results?search_query=ягодичный+мост+с+лентой+сопротивления" },
+          { name: "Горизонтальная тяга широким хватом", sets: "4×12", tip: "Сводить лопатки в конце движения — это главное в упражнении.", emoji: "🎣", video: "https://www.youtube.com/results?search_query=горизонтальная+тяга+широким+хватом" },
+          { name: "Планка + колени к груди", sets: "3×10", tip: "Из планки — медленно подтяни колено к груди. Кор не расслабляй.", emoji: "🧘", video: "https://www.youtube.com/results?search_query=планка+колени+к+груди+техника" },
+          { name: "Вакуум лёжа", sets: "3×30 сек", tip: "Максимальная глубина вакуума — лёжа легче контролировать.", emoji: "🌀", video: "https://www.youtube.com/results?search_query=вакуум+живота+лёжа+техника" },
+        ]
+      }
+    ]
+  },
+  {
+    week: 4, title: "Пик", sub: "Максимум усилий",
+    days: [
+      {
+        day: "Среда", abbr: "СР", focus: "Ягодицы + Ноги", color: "#c9a84c",
+        exercises: [
+          { name: "Ягодичный мост 4×20", sets: "4×20", tip: "Финальная неделя — максимум повторений с рабочим весом.", emoji: "🍑", video: "https://www.youtube.com/results?search_query=ягодичный+мост+много+повторений" },
+          { name: "Жим ногами тяжёлый", sets: "4×10", tip: "Больший вес = меньше повторов. Полная амплитуда обязательна.", emoji: "🦵", video: "https://www.youtube.com/results?search_query=жим+ногами+тяжёлый+вес+техника" },
+          { name: "Суперсет: отведение + сгибание", sets: "3×15+12", tip: "Отведение в кроссовере → сразу сгибание ног. Без отдыха между!", emoji: "⚡", video: "https://www.youtube.com/results?search_query=суперсет+ноги+ягодицы+тренировка" },
+          { name: "Болгарский сплит-присед", sets: "3×10 (каждая)", tip: "Задняя нога на скамье. Гантели в руках. Шея нейтральна!", emoji: "🏔️", video: "https://www.youtube.com/results?search_query=болгарский+сплит+присед+гантели+техника" },
+          { name: "Планка 60 секунд", sets: "4×60 сек", tip: "Минута планки — это достижение! Запомни своё время.", emoji: "🧘", video: "https://www.youtube.com/results?search_query=планка+60+секунд+техника" },
+        ]
+      },
+      {
+        day: "Пятница", abbr: "ПТ", focus: "Верх + Руки пик", color: "#8b1a1a",
+        exercises: [
+          { name: "Тяга верхнего блока 4×12", sets: "4×12", tip: "+вес от недели 3. Последняя тяжёлая тренировка блока.", emoji: "🎯", video: "https://www.youtube.com/results?search_query=тяга+верхнего+блока+техника" },
+          { name: "Разводка гантелей лёжа", sets: "3×12", tip: "Руки слегка согнуты. Лопатки прижаты. Медленный темп.", emoji: "🦅", video: "https://www.youtube.com/results?search_query=разводка+гантелей+лёжа+грудь+техника" },
+          { name: "Суперсет: бицепс + трицепс", sets: "3×12+12", tip: "Без отдыха между упражнениями. Руки накачаются максимально!", emoji: "💪", video: "https://www.youtube.com/results?search_query=суперсет+бицепс+трицепс+техника" },
+          { name: "Подъём гантелей перед собой", sets: "3×12", tip: "Не выше уровня плеч. Шея спокойна. Не раскачивайся.", emoji: "⬆️", video: "https://www.youtube.com/results?search_query=подъём+гантелей+перед+собой+передние+дельты" },
+          { name: "Dead bug с паузой 3 сек", sets: "4×10", tip: "3 секунды в нижней точке — максимальная нагрузка на кор.", emoji: "🐛", video: "https://www.youtube.com/results?search_query=dead+bug+с+паузой+техника" },
+        ]
+      },
+      {
+        day: "Воскресенье", abbr: "ВС", focus: "Финал месяца 🏆", color: "#c9a84c",
+        exercises: [
+          { name: "Румынская тяга финальная", sets: "4×15", tip: "Запомни рабочий вес — он точно вырос за месяц!", emoji: "🌿", video: "https://www.youtube.com/results?search_query=румынская+тяга+техника" },
+          { name: "Ягодичный мост все варианты", sets: "3×15 каждый", tip: "Обычный → с лентой → на одной ноге. Чувствуй разницу.", emoji: "🍑", video: "https://www.youtube.com/results?search_query=варианты+ягодичного+моста+все" },
+          { name: "Тяга: горизонт + вертикаль", sets: "4×12 каждый", tip: "Два вида тяги в одну тренировку — комплексная спина.", emoji: "🎣", video: "https://www.youtube.com/results?search_query=тяга+спины+комплекс+тренировка" },
+          { name: "Финальная планка-рекорд", sets: "1×МАКСИМУМ", tip: "Держи столько, сколько сможешь. Зафиксируй своё время!", emoji: "🏆", video: "https://www.youtube.com/results?search_query=планка+рекорд+сколько+можно+держать" },
+          { name: "Замер прогресса 📏", sets: "—", tip: "Объём ягодиц, бёдер, талии, руки. Сравни с неделей 1. Ты молодец!", emoji: "📏", video: "https://www.youtube.com/results?search_query=как+измерить+прогресс+фитнес+замеры" },
+        ]
+      }
+    ]
+  }
+];
+
+let currentWeek = 0;
+let currentDay = 0;
+let completed = {};
+
+function toggleWarnings() {
+  const box = document.getElementById('warnBox');
+  box.classList.toggle('open');
+  const btn = document.querySelector('.warn-btn');
+  btn.textContent = box.classList.contains('open') ? '✕ Скрыть ограничения' : '⚠️ Ограничения по здоровью';
+}
+
+function selectWeek(w) {
+  currentWeek = w;
+  currentDay = 0;
+  document.querySelectorAll('.week-tab').forEach((t, i) => t.classList.toggle('active', i === w));
+  const wk = data[w];
+  document.getElementById('weekSubtitle').innerHTML = `${wk.title} — <span>${wk.sub}</span>`;
+  renderDays();
+  renderExercises();
+}
+
+function selectDay(d) {
+  currentDay = d;
+  document.querySelectorAll('.day-tab').forEach((t, i) => {
+    const day = data[currentWeek].days[i];
+    t.classList.toggle('active', i === d);
+    if (i === d) {
+      t.style.background = day.color + '22';
+      t.style.borderColor = day.color;
+      t.style.color = day.color;
+    } else {
+      t.style.background = 'rgba(245,240,232,0.04)';
+      t.style.borderColor = 'rgba(245,240,232,0.08)';
+      t.style.color = 'rgba(245,240,232,0.4)';
+    }
+  });
+  renderExercises();
+}
+
+function renderDays() {
+  const container = document.getElementById('dayTabs');
+  const wk = data[currentWeek];
+  container.innerHTML = wk.days.map((d, i) => `
+    <div class="day-tab${i === currentDay ? ' active' : ''}"
+      style="${i === currentDay ? `background:${d.color}22;border-color:${d.color};color:${d.color}` : ''}"
+      onclick="selectDay(${i})">
+      <span class="abbr">${d.abbr}</span>
+      <span class="focus">${d.focus}</span>
+    </div>
+  `).join('');
+}
+
+function renderExercises() {
+  const day = data[currentWeek].days[currentDay];
+  const header = document.getElementById('dayHeader');
+  header.style.borderBottomColor = day.color + '40';
+  header.innerHTML = `
+    <div class="day-stripe" style="background:${day.color}"></div>
+    <div>
+      <div class="day-name">${day.day}</div>
+      <div class="day-focus" style="color:${day.color}">${day.focus}</div>
+    </div>
+  `;
+
+  const list = document.getElementById('exerciseList');
+  list.innerHTML = day.exercises.map((ex, i) => {
+    const key = `${currentWeek}-${currentDay}-${i}`;
+    const done = completed[key];
+    return `
+      <div class="ex-card${done ? ' done' : ''}" id="card-${key}" style="${done ? `border-color:${day.color}40;background:${day.color}10` : ''}">
+        <div class="ex-top">
+          <div class="ex-info">
+            <div class="ex-emoji-name">
+              <span class="ex-emoji">${ex.emoji}</span>
+              <div>
+                <div class="ex-name">${ex.name}</div>
+                <div class="ex-sets" style="color:${day.color}">${ex.sets}</div>
+              </div>
+            </div>
+            <div class="ex-tip">💡 ${ex.tip}</div>
+            <a class="ex-video" href="${ex.video}" target="_blank">▶ Смотреть технику</a>
+          </div>
+          <button class="ex-check" id="check-${key}"
+            style="${done ? `background:${day.color};border-color:${day.color};color:#0d0d1a` : ''}"
+            onclick="toggleEx('${key}', '${day.color}')">
+            ${done ? '✓' : '○'}
+          </button>
+        </div>
+      </div>
+    `;
+  }).join('');
+
+  updateProgress();
+}
+
+function toggleEx(key, color) {
+  completed[key] = !completed[key];
+  const parts = key.split('-');
+  const i = parseInt(parts[2]);
+  const card = document.getElementById('card-' + key);
+  const check = document.getElementById('check-' + key);
+  const done = completed[key];
+
+  card.classList.toggle('done', done);
+  card.style.borderColor = done ? color + '40' : 'rgba(245,240,232,0.08)';
+  card.style.background = done ? color + '10' : 'rgba(245,240,232,0.03)';
+  check.style.background = done ? color : 'transparent';
+  check.style.borderColor = done ? color : 'rgba(245,240,232,0.25)';
+  check.style.color = done ? '#0d0d1a' : 'rgba(245,240,232,0.3)';
+  check.textContent = done ? '✓' : '○';
+
+  updateProgress();
+}
+
+function updateProgress() {
+  const day = data[currentWeek].days[currentDay];
+  const total = day.exercises.length;
+  let count = 0;
+  day.exercises.forEach((_, i) => {
+    if (completed[`${currentWeek}-${currentDay}-${i}`]) count++;
+  });
+
+  const pct = total ? (count / total) * 100 : 0;
+  document.getElementById('progressFill').style.width = pct + '%';
+  document.getElementById('progressCount').textContent = `${count}/${total}`;
+  document.getElementById('congrats').style.display = pct === 100 ? 'block' : 'none';
+}
+
+// Init
+renderDays();
+renderExercises();
+</script>
+
+</body>
+</html>
